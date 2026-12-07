@@ -4,9 +4,9 @@
 # поэтому из CI pip-audit игноры убраны. Поведение аутентификации выровнено
 # по RFC 7235: без заголовка Authorization теперь 401 (было 403) — SPEC §7.
 # Новые транзитивные зависимости fastapi: annotated-doc, opentelemetry-api.
-fastapi==0.165.0
+fastapi==0.165.1
 starlette==1.10.0
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.55.0
 # S20-001: 0.0.17 → 0.0.31 (GHSA-wp53-j4wj-2cfg, GHSA-pp6c-gr5w-3c5g,
 # GHSA-5rvq-cxj2-64vf, GHSA-v9pg-7xvm-68hf — все закрыты в 0.0.31).
 # Версия проверяется CI (job Security → pip-audit); локально PyPI на хосте
@@ -27,13 +27,13 @@ redis==8.2.0
 
 # Validation
 pydantic==2.14.4
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 email-validator==2.4.0
 
 # Security
 # passlib не используется: несовместим с bcrypt 5.x (ValueError на 72+ байтах),
 # хэширование выполняется напрямую через bcrypt (см. app/core/security.py)
-bcrypt==5.0.0
+bcrypt==5.1.0
 # S20-001: python-jose удалён — GHSA-6c5p-j8vq-pqhj (critical),
 # GHSA-3qf3-8w2g-rqmx (critical), GHSA-cjwg-qfpm-7377; JWT-код переведён на
 # PyJWT (app/core/security.py). PyJWT 2.10.0 имеет advisory, поэтому пиним
@@ -52,7 +52,7 @@ pyjwt==2.15.1
 restrictedpython==9.0
 
 # LLM
-openai==3.60.0
+openai==3.63.0
 httpx==0.29.0
 
 # Task import/export (S14-001)
